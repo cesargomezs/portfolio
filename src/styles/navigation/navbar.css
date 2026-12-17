@@ -1,167 +1,325 @@
-/* Navbar Styling */
-.navbar {
-    background-color: #0b7139;
-    color: white;
-    padding: 10px 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* =========================================================
+   1. Navbar Minimalista estilo AquaDev
+   ========================================================= */
+   .aqua-navbar {
     position: fixed;
-    z-index: 1000;
+    top: 0;
+    left: 0;
     width: 100%;
-    box-shadow: 0 6px 8px #5a5d5a;
-}
-
-.dark .navbar {
-    background-color: #135312;
-    box-shadow: 0 6px 8px #2e2e2e;
-}
-
-.navbar-brand {
-    font-size: 1.8em;
-    font-weight: bold;
-    position: relative;
-    z-index: 3000;
-    color: white;
+    height: 60px;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background-color: color-mix(in srgb, var(--bg-page) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 2000;
+    box-sizing: border-box;
+  }
+  
+  .aqua-nav-left {
+    display: flex;
+    align-items: center;
+  }
+  
+  .aqua-monogram {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
     text-decoration: none;
-}
-
-.dark .navbar-brand {
-    color: #ddd;
-}
-
-@media (max-width: 768px) {
-    .navbar-brand {
-        font-size: 1.2em;
-    }
-}
-/* Galaxy Fold */
-@media (max-width: 345px) {
-    .navbar-brand {
-        font-size: 1.0em;
-    }
-}
-
-.nav-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex; /* For desktop view */
-    box-shadow: 0 6px 8px #0b7139;
-}
-
-.dark .nav-links {
-    box-shadow: 0 6px 8px #135312;
-}
-
-
-.nav-links li {
-    margin-left: 25px;
-}
-.nav-links a {
-    color: white;
+  }
+  
+  .aqua-nav-center {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: center;
+    white-space: nowrap;
+  }
+  
+  .aqua-nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+  }
+  
+  .aqua-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  
+  .aqua-nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
     text-decoration: none;
-    font-size: 1.1em;
-    transition: color 0.3s ease;
-}
-
-.dark .nav-links a {
-    color: #2e2e2e;
-}
-
-.nav-links a:hover {
-    color: #ddd;
-    text-decoration: underline;
-}
-
-.dark .nav-links a:hover {
-    color: #bbb;
-}
-
-.dark .nav-links a {
-    color: #ddd;
-}
-
-/* Hamburger Icon Styling */
-.hamburger {
-    display: none; /* Hidden on desktop */
-    flex-direction: column;
+    transition: color 160ms ease;
+  }
+  
+  .aqua-nav-links a:hover {
+    color: var(--text-primary);
+  }
+  
+  /* =========================================================
+     2. Controles ES/EN y Tema (compactos, sin fondo verde)
+     ========================================================= */
+  .aqua-nav-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  
+  .aqua-nav-controls > * {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  
+  .aqua-nav-controls button {
+    background: var(--secondary-bg) !important;
+    background-color: var(--secondary-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 6px !important;
+    padding: 0 8px !important;
+    margin: 0 !important;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    min-width: 28px !important;
+    width: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     cursor: pointer;
-    background-color: transparent;
-    border: none;
-    padding: 8px;
-    z-index: 10000; /* Ensure it's above other content */
-}
-.hamburger .bar {
-    width: 18px;
-    height: 3px;
-    background-color: white;
-    margin: 2px 0;
-    transition: all 0.3s ease-in-out;
-}
-
-.dark .hamburger {
-    background-color: transparent;
-}
-
-.dark .hamburger .bar {
-    background-color: #ddd;
-}
-
-.nav-links.active {
-    display: flex; /* Show when active */
-    transform: translateY(0);
-}
-
-.dark .nav-links a:hover {
-    color: #bbb;
-}
-
-/* Mobile Menu Styling */
-@media (max-width: 768px) {
-    .nav-links {
-        display: flex;
-        position: relative;
-        z-index: 2000;
-        flex-direction: column;
-        width: 100%;
-        background-color: #0b7139;
-        position: absolute;
-        top: -50vh; /* Adjust based on navbar height */
-        left: 0;
-        padding: 15px 0;
-        border-top: 2px solid #ccc;
-        transition: top 0.5s ease-in-out, border-top 0.5s ease-in-out;
+    box-shadow: none !important;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  
+  .aqua-nav-controls button:hover {
+    border-color: var(--text-primary) !important;
+  }
+  
+  .aqua-nav-controls button svg,
+  .aqua-nav-controls button img {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  
+  /* =========================================================
+     3. Botón Hamburguesa (Móvil)
+     ========================================================= */
+  .aqua-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0 7px;
+    flex-shrink: 0;
+  }
+  
+  .aqua-hamburger span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: var(--text-primary);
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+  
+  .aqua-hamburger.is-open span:nth-child(1) {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  
+  .aqua-hamburger.is-open span:nth-child(2) {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+  
+  /* =========================================================
+     4. Hero estilo AquaDev (Círculo mix-blend-mode: difference)
+     ========================================================= */
+  .aqua-hero-section {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 4rem;
+    box-sizing: border-box;
+  }
+  
+  .aqua-stage {
+    position: relative;
+    min-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0 5rem;
+    box-sizing: border-box;
+  }
+  
+  .aqua-headline-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  
+  .aqua-contrast-orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(190px, 26vw, 310px);
+    height: clamp(190px, 26vw, 310px);
+    border-radius: 50%;
+    background-color: var(--text-primary);
+    z-index: 1;
+    pointer-events: none;
+    will-change: transform;
+    transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .aqua-orb-tag {
+    position: relative;
+    z-index: 2;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: #ffffff;
+    mix-blend-mode: difference;
+  }
+  
+  .aqua-display-title {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: clamp(3.1rem, 9.2vw, 7.2rem);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    user-select: none;
+  }
+  
+  .aqua-side-label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  
+  .aqua-side-left {
+    left: 0;
+  }
+  
+  .aqua-side-right {
+    right: 0;
+  }
+  
+  a.aqua-circle-down,
+  a.aqua-circle-down:visited {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid var(--text-primary);
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+  
+  a.aqua-circle-down:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-page);
+    transform: translateX(-50%) translateY(3px);
+  }
+  
+  /* =========================================================
+     5. Responsive
+     ========================================================= */
+  @media (max-width: 960px) {
+    .aqua-navbar {
+      grid-template-columns: auto 1fr;
+      padding: 0 16px;
+      height: 56px;
     }
-
-    .dark .nav-links {
-        background-color: #135312;
+  
+    .aqua-nav-center,
+    .aqua-side-label {
+      display: none;
     }
-    .nav-links.active {
-        border-top: 2px solid #cccf;
-        top: 60px; /* Adjust based on navbar height */
+  
+    .aqua-nav-right {
+      gap: 10px;
     }
-
-    .dark .nav-links.active {
-        border-top: 2px solid #666;
+  
+    .aqua-nav-links {
+      display: none;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 20px 0;
+      gap: 16px;
+      z-index: 1999;
     }
-
-    .nav-links li {
-        margin: 10px 20px;
-        text-align: center;
+  
+    .aqua-nav-links.is-open {
+      display: flex;
     }
-
-    .hamburger {
-        display: flex; /* Show hamburger on mobile */
+  
+    .aqua-hamburger {
+      display: flex;
     }
-    /* Hamburger Animation */
-    .hamburger.active .bar:nth-child(1) {
-        transform: translateY(4px) rotate(45deg);
+  
+    .aqua-display-title {
+      font-size: clamp(2.2rem, 11vw, 3.6rem);
     }
-    .hamburger.active .bar:nth-child(2) {
-        opacity: 0;
-    }
-    .hamburger.active .bar:nth-child(3) {
-        transform: translateY(-15px) rotate(-45deg);
-    }
-}
+  
+  }
+  

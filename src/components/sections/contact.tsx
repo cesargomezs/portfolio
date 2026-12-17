@@ -1,39 +1,137 @@
-import React from 'react';
-import { type LocalizerProps, i18n as t } from '../i18n/localizer';
+import React, { useEffect, useRef, useState } from "react";
+import { type LocalizerProps } from "../i18n/localizer";
 
-export const Contact: React.FC<LocalizerProps>=({ locale }) => {
+const EMAIL = "cesargomez853@gmail.com";
+
+export const Contact: React.FC<LocalizerProps> = ({ locale }) => {
+  const isEn = String(locale).toLowerCase().startsWith("en");
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [copied, setCopied] = useState(false);
+
+  const resumeFileName = isEn
+    ? "Cesar Gomez - Resume (EN - ATS).pdf"
+    : "Cesar Gomez - Hoja de Vida (ES - ATS).pdf";
+
+  const resumeHref = `${import.meta.env.BASE_URL}${encodeURIComponent(
+    resumeFileName
+  )}`;
+
+  const statement = isEn
+    ? "Have a **project** in mind or just want to say hello? Feel free to reach out! I am always open to new **opportunities** and **collaborations.**"
+    : "¿Tienes un **proyecto** en mente o simplemente quieres saludar? ¡No dudes en ponerte en contacto conmigo! Estoy siempre abierto a nuevas **oportunidades** y **colaboraciones.**";
+
+  const words = statement.split(" ").map((raw) => {
+    const isBold = raw.includes("**");
+    return {
+      text: raw.replace(/\*\*/g, ""),
+      isBold,
+    };
+  });
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+
+      // Si el usuario llegó al final de la página, revela todo el texto al 100%
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 24;
+
+      if (atBottom) {
+        setProgress(1);
+        return;
+      }
+
+      const rect = el.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      const start = windowHeight * 0.92;
+      const end = windowHeight * 0.45;
+      const raw = (start - rect.top) / (start - end);
+      setProgress(Math.min(1, Math.max(0, raw)));
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <section className="about-section"  id="contact">    
-    <div className="bg-shape top-shape" />
-        <div className="about-container">
-            <div className="about-text">
-                <h2 style={{textAlign:"center", padding:'5%'}}>{t[locale].contact.title}</h2>
-                <span className="divider" />
-                <p>{t[locale].contact.paragraph1}</p>
-
-                <div style={{alignItems:'center',textAlign:'center', padding:'2%'}}>
-                  {/*
-                  <button className="btn-primary" style={{padding:"2%",margin:"10px" }}>
-                    {t[locale].contact.sendMessage}
-                  </button>*/}
-                <p><a href={`mailto:${t[locale].contact.email}`} className="custom-link" target='_blank'>{t[locale].contact.email}: cesargomez853@gmail.com </a></p>
-                <h3>📲 {t[locale].contact.saveqr}</h3>
-                <p className="qr-subtitle">
-                  {t[locale].contact.scanqr}
-                </p>
-                <p style={{padding:'4%'}}> 
-                <img src="qr.png" alt="QR vCard" className="qr-img" />
-                </p>
-                
-                <span className="qr-note">
-                  {t[locale].contact.compatible}
-                </span>
-                </div>
-            </div>
+    <section id="contact" ref={sectionRef} className="editorial-section">
+      <header className="editorial-header">
+        <div>
+          <p className="editorial-eyebrow">
+            {isEn ? "Contact" : "Contáctame"}
+          </p>
+          <h2 className="editorial-title">
+            {isEn ? "Let's talk" : "Contáctame"}
+          </h2>
         </div>
-        <div className="bg-shape bottom-shape" />
-        <div className="spacer" />
-</section>
+      </header>
+
+      <p
+        className="statement-reveal-text"
+        aria-label={statement.replace(/\*\*/g, "")}
+      >
+        {words.map((word, index) => {
+          const threshold = index / words.length;
+          const isLit = progress >= threshold;
+
+          return (
+            <span
+              key={index}
+              className={`statement-word ${word.isBold ? "is-bold" : ""} ${
+                isLit ? "is-lit" : ""
+              }`}
+            >
+              {word.text}{" "}
+            </span>
+          );
+        })}
+      </p>
+
+      <div className="hero-actions">
+        <a href={`mailto:${EMAIL}`} className="btn-primary">
+          Email: {EMAIL} ↗
+        </a>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleCopyEmail}
+        >
+          {copied
+            ? isEn
+              ? "Copied ✓"
+              : "Copiado ✓"
+            : isEn
+              ? "Copy email"
+              : "Copiar correo"}
+        </button>
+        <a
+          href={resumeHref}
+          download={resumeFileName}
+          className="btn-secondary"
+        >
+          {isEn ? "Download Resume (PDF) ↓" : "Descargar CV (PDF) ↓"}
+        </a>
+      </div>
+    </section>
   );
 };
 

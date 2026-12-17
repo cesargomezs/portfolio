@@ -1,48 +1,88 @@
-import React from 'react';
-import { type LocalizerProps, i18n as t } from '../i18n/localizer';
+import React from "react";
+import { type LocalizerProps, i18n as t } from "../i18n/localizer";
+import "../../styles/editorialPortfolio.css";
 
-export const Experience: React.FC<LocalizerProps>=({ locale }) => {
+export const Experience: React.FC<LocalizerProps> = ({ locale }) => {
+  const exp = t[locale].experiences as Record<string, any>;
+
+  const totalItems = Array.isArray(exp.companiesName)
+    ? exp.companiesName.length
+    : 0;
+
+  const descriptionKeys = [
+    "companiesDescriptions01",
+    "companiesDescriptions11",
+    "companiesDescriptions21",
+    "companiesDescriptions31",
+    "companiesDescriptions41",
+    "companiesDescriptions51",
+    "companiesDescriptions61",
+    "companiesDescriptions71",
+    "companiesDescriptions81",
+    "companiesDescriptions91",
+  ];
+
+  const items = Array.from({ length: totalItems }, (_, index) => {
+    const rawDesc = exp[descriptionKeys[index]];
+    const lines = Array.isArray(rawDesc)
+      ? rawDesc
+      : rawDesc
+        ? [String(rawDesc)]
+        : [];
+
+    return {
+      role: exp.companiesRoles?.[index] ?? "",
+      company: exp.companiesName?.[index] ?? "",
+      duration: exp.companiesDurations?.[index] ?? "",
+      title: exp.companiesTittle?.[index] ?? "",
+      lines,
+    };
+  });
+
   return (
-       <section className="about-section"  id="experience">    
-            <div className="bg-shape top-shape" />
-                <div className="about-container">
-                    <div className="about-text">
-                        <h2 style={{textAlign:"center" ,padding:'5%'}}>{t[locale].experiences.title}</h2>
-                        <span className="divider" />
-                        <p>{t[locale].experiences.paragraph1}</p>
-                        <p><strong>{t[locale].experiences.companiesRoles[0]}</strong></p>
-                        <p>{t[locale].experiences.companiesName[0]} - {t[locale].experiences.companiesDurations[0]}</p>
-     
-                        <p><strong>{t[locale].experiences.companiesRoles[1]}</strong></p>
-                        <p>{t[locale].experiences.companiesName[1]} - {t[locale].experiences.companiesDurations[1]}</p>
-     
-                        <p><strong>{t[locale].experiences.companiesRoles[2]}</strong></p>
-                        <p>{t[locale].experiences.companiesName[2]} - {t[locale].experiences.companiesDurations[2]}</p>
-     
-                        <p><strong>{t[locale].experiences.companiesRoles[3]}</strong></p>
-                        <p>{t[locale].experiences.companiesName[3]} - {t[locale].experiences.companiesDurations[3]}</p>
-     
-                        <p><strong>{t[locale].experiences.companiesRoles[4]}</strong></p>
-                        <p>{t[locale].experiences.companiesName[4]} - {t[locale].experiences.companiesDurations[4]}</p>
-     
-                        <span className="divider" />
+    <section id="experience" className="editorial-section">
+      <header className="editorial-header">
+        <div>
+          <p className="editorial-eyebrow">{exp.title}</p>
+          <h2 className="editorial-title">{exp.title}</h2>
+        </div>
+      </header>
 
-                        <p style={{fontStyle:"italic" ,padding:'2%'}}><strong>{t[locale].experiences.companiesTittle[0]}</strong></p>
-                        <p>{t[locale].experiences.companiesDescriptions01}</p>
-                        <p style={{fontStyle:"italic" ,padding:'2%'}}><strong>{t[locale].experiences.companiesTittle[1]}</strong></p>
-                        <p>{t[locale].experiences.companiesDescriptions12}</p>
-                        <p style={{fontStyle:"italic" ,padding:'2%'}}><strong>{t[locale].experiences.companiesTittle[2]}</strong></p>
-                        <p>{t[locale].experiences.companiesDescriptions13}</p>
-                        <p style={{fontStyle:"italic",padding:'2%' }}><strong>{t[locale].experiences.companiesTittle[3]}</strong></p>
-                        <p>{t[locale].experiences.companiesDescriptions14}</p>
-                        <p style={{fontStyle:"italic",padding:'2%' }}><strong>{t[locale].experiences.companiesTittle[4]}</strong></p>
-                        <p>{t[locale].experiences.companiesDescriptions15}</p>
-                    </div>
+      <p className="editorial-body">{exp.paragraph1}</p>
+
+      <div className="editorial-list" role="list">
+        {items.map((item, idx) => (
+          <div
+            key={`${item.company}-${idx}`}
+            className="editorial-row exp-row"
+            role="listitem"
+          >
+            <div className="row-main">
+              {item.role && <span className="row-title">{item.role}</span>}
+              {item.company && (
+                <span className="row-company">{item.company}</span>
+              )}
+              {item.title && (
+                <strong className="row-highlight">{item.title}</strong>
+              )}
+              {item.lines.length > 0 && (
+                <div className="row-summary">
+                  {item.lines.map((line: string, lineIdx: number) => (
+                    <p key={lineIdx} style={{ margin: "0.25rem 0 0" }}>
+                      {line}
+                    </p>
+                  ))}
                 </div>
-                <div className="bg-shape bottom-shape" />
-                <div className="spacer" />
-        </section>
+              )}
+            </div>
+            {item.duration && (
+              <span className="row-year">{item.duration}</span>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
   );
 };
 
-
+export default Experience;

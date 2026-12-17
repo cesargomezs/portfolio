@@ -1,293 +1,54 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f4f4f5;
+  --bg-elevated: #ffffff;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-subtle: rgba(9, 9, 11, 0.1);
+  --accent-bg: #09090b;
+  --accent-text: #ffffff;
+  --secondary-bg: rgba(9, 9, 11, 0.05);
+  --secondary-border: rgba(9, 9, 11, 0.14);
 }
 
-html {
-    scroll-behavior: smooth;
+.dark,
+[data-theme="dark"] {
+  --bg-page: #09090b;
+  --bg-surface: #111114;
+  --bg-elevated: #141418;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #8e8e93;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --accent-bg: #f4f4f5;
+  --accent-text: #09090b;
+  --secondary-bg: rgba(255, 255, 255, 0.07);
+  --secondary-border: rgba(255, 255, 255, 0.14);
 }
 
-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-    height: auto;
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
+.about-section,
+.about-container,
 .about-text {
-    flex: 1;
-    text-align: left;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
-.dark .about-text {
-    color: #a3a7a1d5;
+.bg-shape,
+.divider,
+.spacer {
+  display: none !important;
 }
-
-.about-text h2 {
-    font-size: 2.2rem;
-    font-weight: 700;
-}
-    
-.dark .about-text h2 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: #e1e4e0;
-}
-
-.about-text p {
-    color: #555;
-    line-height: 1.6;
-    margin-bottom: 1rem;
-}
-
-.dark .about-text p {
-    color: #c7ccc5;
-    line-height: 1.6;
-    margin-bottom: 1rem;
-}
-    
-
-.container-main {
-    width: 80vw;
-    margin: 0 auto; 
-    padding: 20px; 
-}
-body {
-    background: #f0fdf4; /* Fondo claro por defecto */
-    color: #010207; /* Texto oscuro por defecto */
-    transition: background 0.3s, color 0.3s;
-}
-
-.btn-primary {
-    background: #269c3a;
-    color: white;
-    padding: 0.8rem 1.5rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    margin-top: 1rem;
-}
-    
-.dark .btn-primary {
-    background: #135312;
-    color: white;
-    padding: 0.8rem 1.5rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    margin-top: 1rem;
-}
-
-.projects-section {
-    /* Aplica el gradiente SÓLO a esta sección o a un fondo específico de esta sección */
-    background: linear-gradient(180deg, #002e21, #000000); 
-    color: #ffffff; /* Asegura que el texto dentro de la sección sea claro */
-    padding: 40px; 
-    border-radius: 10px; /* Bordes redondeados */
-    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2); /* Sombra verde sutil */
-    margin-bottom: 40px; /* Espacio entre secciones */
-}
-
-.projects-section h2 {
-    color: #10b981; /* Color verde esmeralda para el título */
-}
-
-
-section {
-    min-height: 100vh;
-    height: auto;
-    padding: clamp(2rem, 6vw, 4rem);
-}
-
-.psection {
-    align-items: justify ; 
-    justify-content: justify ;
-    text-align: left;
-    width: 60vw; 
-    line-height: 1.8;
-}
-
-.dark .psection {
-    color: #010205fd;
-    background-color: #000000;
-}
-
-
-
-.psectiondescription{
-    align-items: justify ; 
-    justify-content: justify ;
-    text-align: left;
-    width: 72vw; 
-    line-height: 1.2;
-}
-
-.dark .psectiondescription{
-    color: #ddd;
-}
-
-.scroll-item    {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.5s ease-out;
-}
-
-.scroll-item.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.lang-wrapper {
-    display: flex;
-    justify-content: flex-end;
-  }
-  
-  .lang-container {
-    display: flex;
-    align-items: center;
-    padding: 4px;
-    background: rgba(17, 24, 39, 0.6); /* gray-900/60 */
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .dark .lang-container {
-    background: #11182799; /* gray-900/60 */
-
-  }
-  
-  .lang-btn {
-    padding: 6px 16px;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    background: transparent;
-    border: none;
-    color: #fff; /* orange-300 */
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .lang-btn:hover {
-    color: #ffffff;
-  }
-  
-  .lang-btn.active {
-    background: #439a86;
-    color: #fdba74;
-    font-weight: bold;
-    box-shadow: 0 6px 15px rgba(67, 154, 134, 0.45);
-  }
-
-  .dark .lang-btn.active        
-  {
-    background: #135312;
-    color: #fcd34d;
-    font-weight: bold;
-    box-shadow: 0 6px 15px #2c7a65;
-  }
-
-  .dark .lang-btn {
-    color: #ddd;
-    background-color: #2d303599;
-  }
-
-
-  .dark .lang-btn.active {
-    background: #2c7a65;
-    color: #fcd34d;
-    font-weight: bold;
-    box-shadow: 0 6px 15px #2c7a6573;
-  }
-
-  .wrapper {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: 1px;
-    
-  }
-
-  .file-link {
-    background: #269c3a;
-    padding: 0.8rem 1.5rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    margin-top: 1rem;
-    font-weight: 600;
-    color: #b6c3bb;
-    font-weight: 600;
-    position: relative;
-  }
-
-.dark .file-link {
-    background: #135312;
-    color: white;
-    padding: 0.8rem 1.5rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    margin-top: 1rem;
-}
-
-    
-  .custom-link {
-    color: #22c55e;
-    font-weight: 600;
-    position: relative;
-  }
-
-  .dark .custom-link {
-    color: #2c7a65;
-  }
-  
-  .custom-link::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    background: currentColor;
-    left: 0;
-    bottom: -4px;
-    transition: width 0.3s ease;
-  }
-  
-  .custom-link:hover::after {
-    width: 100%;
-  }
-  
-  .qr-img {
-    width: 190px;
-    height: 190px;
-    object-fit: contain;
-    margin: 0.5rem auto 0.75rem;
-  }
-
-  .divider {
-
-    display: block;
-    
-    width: 50px;
-    
-    height: 4px;
-    
-    background: #135312;
-    
-    margin: 0.5rem 0 1.5rem;
-    
-    }
-    
-    
-    
-    .dark .divider {
-    
-    background: #8eb595;
-    
-    }

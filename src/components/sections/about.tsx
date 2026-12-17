@@ -1,37 +1,92 @@
-import React from "react";
-import { type LocalizerProps, i18n as t } from '../i18n/localizer';
+import React, { useEffect, useRef, useState } from "react";
+import { type LocalizerProps } from "../i18n/localizer";
 
+export const About: React.FC<LocalizerProps> = ({ locale }) => {
+  const isEn = String(locale).toLowerCase().startsWith("en");
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [progress, setProgress] = useState(0);
 
-export const About: React.FC<LocalizerProps>=({ locale }) => {
+  const resumeFileName = isEn
+    ? "Cesar Gomez - Resume (EN - ATS).pdf"
+    : "Cesar Gomez - Hoja de Vida (ES - ATS).pdf";
+
+  const resumeHref = `${import.meta.env.BASE_URL}${encodeURIComponent(
+    resumeFileName
+  )}`;
+
+  const statement = isEn
+    ? "Full-Stack & Mobile **Developer** with 14+ years building **scalable** products, from SaaS platforms to production apps. Blending solid architecture with clean **technology** to deliver reliable user **experiences.**"
+    : "Ingeniero Full-Stack y **Móvil** con más de 14 años construyendo productos **escalables**, desde plataformas SaaS hasta apps en producción. Combinando arquitectura sólida y **tecnología** limpia para entregar grandes **experiencias.**";
+
+  const words = statement.split(" ").map((raw) => {
+    const isBold = raw.includes("**");
+    return {
+      text: raw.replace(/\*\*/g, ""),
+      isBold,
+    };
+  });
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      const start = windowHeight * 0.85;
+      const end = windowHeight * 0.22;
+      const raw = (start - rect.top) / (start - end);
+      setProgress(Math.min(1, Math.max(0, raw)));
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
   return (
-    <section className="about-section" id="about">
+    <section
+      id="about"
+      ref={sectionRef}
+      className="editorial-section about-statement-section"
+    >
+      <p
+        className="statement-reveal-text"
+        aria-label={statement.replace(/\*\*/g, "")}
+      >
+        {words.map((word, index) => {
+          const threshold = index / words.length;
+          const isLit = progress >= threshold;
 
-    <div className="bg-shape top-shape" />
-      <div className="about-container">
-       <div className="about-text">
-          <h2 style={{textAlign:"center" ,padding:'5%'}}>{t[locale].about.title}</h2>
-          <span className="divider" />
-            <p>
-              {t[locale].about.paragraph1}
-            </p>
-              <button className="file-link">
-                  <a href="CesarGomezATS.pdf" target="_blank" color="#fff">{t[locale].about.downloadResume}</a>
-              </button>
-          </div>
-          <div  className="profile-wrappersized">
-              <div className="profile-wrapper">
-                <img 
-                  className="profile-image"
-                  src="fotoprof2.png"
-                  alt="Profile"
-                />
-              </div>
-        </div>
+          return (
+            <span
+              key={index}
+              className={`statement-word ${word.isBold ? "is-bold" : ""} ${
+                isLit ? "is-lit" : ""
+              }`}
+            >
+              {word.text}{" "}
+            </span>
+          );
+        })}
+      </p>
+
+      <div className="about-actions">
+        <a
+          href={resumeHref}
+          download={resumeFileName}
+          className="btn-primary"
+        >
+          {isEn ? "Download Resume (PDF) ↓" : "Descargar Hoja de Vida (PDF) ↓"}
+        </a>
       </div>
-      <div className="bg-shape bottom-shape" />
-      <div className="spacer" />
-  </section>
+    </section>
   );
 };
+
 export default About;

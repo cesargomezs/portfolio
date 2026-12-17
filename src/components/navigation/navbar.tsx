@@ -1,52 +1,73 @@
-import "@/styles/navigation/navbar.css";
-import React from "react";
-import { useState } from "react";
-import ThemeSwitcher from "../themeSwitcher";
-import LanguageSelector from "../languaje";
-import { type LocalizerProps, i18n as t } from '../i18n/localizer';
+import React, { useEffect, useState } from "react";
+import { type LocalizerProps } from "../i18n/localizer";
+import { useAppDispatch } from "../redux/hooks";
+import { localize } from "../redux/localizer";
+import "../../styles/editorialPortfolio.css";
 
-export const Navbar: React.FC<LocalizerProps>=({ locale }) => {
+export const Navbar: React.FC<LocalizerProps> = ({ locale }) => {
+  const dispatch = useAppDispatch();
+  const isEn = String(locale).toLowerCase().startsWith("en");
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof document === "undefined") return false;
+    return (
+      document.documentElement.getAttribute("data-theme") === "dark" ||
+      document.body.classList.contains("dark")
+    );
+  });
 
-  const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.setAttribute("data-theme", "dark");
+      document.body.classList.add("dark");
+    } else {
+      root.setAttribute("data-theme", "light");
+      document.body.classList.remove("dark");
+    }
+  }, [isDark]);
+
+  const handleLanguageChange = (nextLocale: "es-419" | "en-US") => {
+    dispatch(localize({ locale: nextLocale }));
+  };
+
   return (
-    <nav className="navbar">
-      <div className="wrapper">
-        <ThemeSwitcher/>
-        <LanguageSelector />
+    <header className="aqua-navbar">
+      <div className="aqua-nav-left">
+        <a href="#home" className="aqua-monogram">
+          CG
+        </a>
       </div>
 
-      <button 
-        className={`hamburger ${isOpen ? "active" : ""}`} 
-        id="hamburger"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Toggle navigation"
-      >
-        <span className="bar"></span>
-        <span className="bar"></span>
-        <span className="bar"></span>
-      </button>
-      <ul 
-        className={`nav-links ${isOpen ? "active" : ""}`} 
-        id="navLinks"
-        onClick={() => setIsOpen(false)}
-      >
-        <li>
-        <a href="#home"><i className="fa-solid fa-house"></i> {t[locale].navbar.home}</a>
-        </li>
-        <li>
-          <a href="#about"><i className="fa-solid fa-laptop-code"></i> {t[locale].navbar.about}</a>
-        </li>
-        <li>
-          <a href="#portafolioSection"><i className="fa-solid fa-briefcase"></i> {t[locale].navbar.portfolio}</a>
-        </li>
-        <li>
-          <a href="#contact"><i className="fa-regular fa-address-card"></i> {t[locale].navbar.contact}</a>
-        </li>
-        <li>
-          <a href="#experience"><i className="fa-regular fa-building"></i> {t[locale].navbar.experience}</a>
-        </li>
-      </ul>
-    </nav>
+      <span className="aqua-nav-center">
+        {isEn ? "FULL-STACK & MOBILE ENGINEER" : "INGENIERO FULL-STACK & MÓVIL"}
+      </span>
+
+      <div className="aqua-nav-right">
+        <div className="aqua-nav-controls">
+          <button
+            type="button"
+            onClick={() => handleLanguageChange("es-419")}
+            aria-pressed={!isEn}
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLanguageChange("en-US")}
+            aria-pressed={isEn}
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsDark((prev) => !prev)}
+            aria-label={isDark ? "Switch to light mode" : "Cambiar a modo oscuro"}
+          >
+            {isDark ? "☀️" : "🌙"}
+          </button>
+        </div>
+      </div>
+    </header>
   );
 };
 
