@@ -1336,28 +1336,68 @@
      white-space: nowrap;
    }
    
+   /* Abanico horizontal deslizable en celular */
    @media (max-width: 860px) {
      .deck-stage {
-       flex-direction: column;
-       gap: 1.25rem;
-       padding: 1rem 0;
+       flex-direction: row;
+       justify-content: flex-start;
+       align-items: center;
+       overflow-x: auto;
+       overflow-y: visible;
+       scroll-snap-type: x mandatory;
+       -webkit-overflow-scrolling: touch;
+       scrollbar-width: none;
+       padding: 2rem 1.5rem 2.25rem;
+       margin: 0 -1.5rem;
      }
    
-     .playing-card,
-     .playing-card:nth-child(n) {
-       width: 100%;
-       max-width: 360px;
-       min-height: 320px;
+     .deck-stage::-webkit-scrollbar {
+       display: none;
+     }
+   
+     .deck-stage.is-single {
+       justify-content: center;
+     }
+   
+     .playing-card {
+       flex: 0 0 255px;
+       width: 255px;
+       min-height: 350px;
+       scroll-snap-align: center;
+     }
+   
+     .playing-card:not(:first-child) {
+       margin-left: -22px;
+     }
+   
+     .playing-card:nth-child(1) {
+       transform: rotate(-4deg) translateY(10px);
+       z-index: 1;
+     }
+   
+     .playing-card:nth-child(2) {
+       transform: rotate(0deg) translateY(0px);
+       z-index: 2;
+     }
+   
+     .playing-card:nth-child(3) {
+       transform: rotate(4deg) translateY(10px);
+       z-index: 3;
+     }
+   
+     .deck-stage.is-single .playing-card {
        margin-left: 0;
-       transform: none;
+       transform: rotate(0deg) translateY(0);
      }
    
      .deck-stage:hover .playing-card {
        opacity: 1;
      }
    
+     .deck-stage .playing-card:active,
      .deck-stage .playing-card:hover {
-       transform: translateY(-4px);
+       z-index: 20;
+       transform: translateY(-12px) rotate(0deg) scale(1.02);
      }
    }
    
