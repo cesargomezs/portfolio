@@ -28,7 +28,7 @@ export interface ProjectItem {
       title: "Pick-Time Book",
       category: "SaaS",
       year: "2026",
-      logo: "/picktimebook.png",
+      logo: "picktimebook.png",
       summary: {
         es: "SaaS multi-nicho para citas, mapas, staff, campañas de retención, activación por cupones con vigencia y suscripciones con Stripe.",
         en: "Multi-niche SaaS for bookings, maps, staff, retention campaigns, date-validated coupon activation, and Stripe subscriptions.",
@@ -57,7 +57,7 @@ export interface ProjectItem {
       title: "Viviendo en USA",
       category: "Mobile & Web",
       year: "2026",
-      logo: "/viviendoenusa.png",
+      logo: "viviendoenusa.png",
       summary: {
         es: "Plataforma comunitaria web, móvil y con mapas que conecta a hispanohablantes en EE. UU. con abogados, empleos, eventos y negocios locales.",
         en: "Web, mobile, and map-enabled community platform connecting Spanish speakers in the US with local lawyers, jobs, events, and small businesses.",
@@ -86,7 +86,7 @@ export interface ProjectItem {
       title: "Tuty & Yeya Sweets",
       category: "E-Commerce",
       year: "2026",
-      logo: "/tutyyeya.png",
+      logo: "tutyyeya.png",
       summary: {
         es: "Tienda en línea a medida para repostería artesanal con gestión de inventario, precios, carrito y notificaciones automáticas.",
         en: "Custom e-commerce storefront for an artisanal sweets business with inventory and pricing management, shopping cart, and automated notifications.",
