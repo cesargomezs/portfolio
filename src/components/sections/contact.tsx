@@ -17,6 +17,9 @@ export const Contact: React.FC<LocalizerProps> = ({ locale }) => {
     resumeFileName
   )}`;
 
+  const qrLightSrc = `${import.meta.env.BASE_URL}qr-vcard-cesar-gomez-light.png`;
+  const qrDarkSrc = `${import.meta.env.BASE_URL}qr-vcard-cesar-gomez-dark.png`;
+
   const statement = isEn
     ? "Have a **project** in mind or just want to say hello? Feel free to reach out! I am always open to new **opportunities** and **collaborations.**"
     : "¿Tienes un **proyecto** en mente o simplemente quieres saludar? ¡No dudes en ponerte en contacto conmigo! Estoy siempre abierto a nuevas **oportunidades** y **colaboraciones.**";
@@ -85,51 +88,89 @@ export const Contact: React.FC<LocalizerProps> = ({ locale }) => {
         </div>
       </header>
 
-      <p
-        className="statement-reveal-text"
-        aria-label={statement.replace(/\*\*/g, "")}
-      >
-        {words.map((word, index) => {
-          const threshold = index / words.length;
-          const isLit = progress >= threshold;
+      <div className="contact-grid">
+        <div>
+          <p
+            className="statement-reveal-text"
+            aria-label={statement.replace(/\*\*/g, "")}
+          >
+            {words.map((word, index) => {
+              const threshold = index / words.length;
+              const isLit = progress >= threshold;
 
-          return (
-            <span
-              key={index}
-              className={`statement-word ${word.isBold ? "is-bold" : ""} ${
-                isLit ? "is-lit" : ""
-              }`}
+              return (
+                <span
+                  key={index}
+                  className={`statement-word ${word.isBold ? "is-bold" : ""} ${
+                    isLit ? "is-lit" : ""
+                  }`}
+                >
+                  {word.text}{" "}
+                </span>
+              );
+            })}
+          </p>
+
+          <div className="hero-actions">
+            <a href={`mailto:${EMAIL}`} className="btn-primary">
+              Email: {EMAIL} ↗
+            </a>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={handleCopyEmail}
             >
-              {word.text}{" "}
-            </span>
-          );
-        })}
-      </p>
+              {copied
+                ? isEn
+                  ? "Copied ✓"
+                  : "Copiado ✓"
+                : isEn
+                  ? "Copy email"
+                  : "Copiar correo"}
+            </button>
+            <a
+              href={resumeHref}
+              download={resumeFileName}
+              className="btn-secondary"
+            >
+              {isEn ? "Download Resume (PDF) ↓" : "Descargar CV (PDF) ↓"}
+            </a>
+          </div>
+        </div>
 
-      <div className="hero-actions">
-        <a href={`mailto:${EMAIL}`} className="btn-primary">
-          Email: {EMAIL} ↗
-        </a>
-        <button
-          type="button"
-          className="btn-secondary"
-          onClick={handleCopyEmail}
-        >
-          {copied
-            ? isEn
-              ? "Copied ✓"
-              : "Copiado ✓"
-            : isEn
-              ? "Copy email"
-              : "Copiar correo"}
-        </button>
-        <a
-          href={resumeHref}
-          download={resumeFileName}
-          className="btn-secondary"
-        >
-          {isEn ? "Download Resume (PDF) ↓" : "Descargar CV (PDF) ↓"}
-        </a>
+        <aside className="qr-card">
+          <h3>{isEn ? "Digital Business Card" : "Tarjeta de Contacto"}</h3>
+          <span className="qr-subtitle">
+            {isEn
+              ? "Scan to save my contact info"
+              : "Escanea para guardar mi contacto"}
+          </span>
+
+          <img
+            src={qrLightSrc}
+            alt={
+              isEn
+                ? "Cesar Gomez vCard QR Code"
+                : "Código QR vCard de Cesar Gomez"
+            }
+            className="qr-img qr-img-light"
+            loading="lazy"
+          />
+          <img
+            src={qrDarkSrc}
+            alt={
+              isEn
+                ? "Cesar Gomez vCard QR Code"
+                : "Código QR vCard de Cesar Gomez"
+            }
+            className="qr-img qr-img-dark"
+            loading="lazy"
+          />
+
+          <span className="qr-note">
+            {isEn ? "vCard · Instant save" : "vCard · Guardado rápido"}
+          </span>
+        </aside>
       </div>
     </section>
   );

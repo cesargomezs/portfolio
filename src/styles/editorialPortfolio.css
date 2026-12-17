@@ -1061,13 +1061,30 @@
    }
    
    .qr-img {
-     width: 148px;
-     height: 148px;
+     width: 168px;
+     height: 168px;
      object-fit: contain;
      margin: 1rem auto;
-     border-radius: 10px;
-     background: #ffffff;
-     padding: 0.4rem;
+     border-radius: 12px;
+     display: block;
+   }
+   
+   .qr-img-light {
+     display: block;
+   }
+   
+   .qr-img-dark {
+     display: none;
+   }
+   
+   html[data-theme="dark"] .qr-img-light,
+   body.dark .qr-img-light {
+     display: none;
+   }
+   
+   html[data-theme="dark"] .qr-img-dark,
+   body.dark .qr-img-dark {
+     display: block;
    }
    
    /* =========================================================
