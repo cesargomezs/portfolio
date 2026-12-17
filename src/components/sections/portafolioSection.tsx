@@ -211,9 +211,18 @@ export const PortafolioSection: React.FC<LocalizerProps> = ({ locale }) => {
                 </div>
               </div>
 
-              <h3 id="drawer-project-title" className="drawer-title">
-                {selectedProject.title}
-              </h3>
+              <div className="drawer-title-row">
+                {selectedProject.logo && (
+                  <img
+                    src={selectedProject.logo}
+                    alt={`Logo ${selectedProject.title}`}
+                    className="drawer-logo"
+                  />
+                )}
+                <h3 id="drawer-project-title" className="drawer-title">
+                  {selectedProject.title}
+                </h3>
+              </div>
 
               <p className="drawer-lead">
                 {isEn ? selectedProject.summary.en : selectedProject.summary.es}

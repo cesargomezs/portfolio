@@ -82,7 +82,7 @@ export const About: React.FC<LocalizerProps> = ({ locale }) => {
           download={resumeFileName}
           className="btn-primary"
         >
-          {isEn ? "Download Resume (PDF) ↓" : "Descargar Hoja de Vida (PDF) ↓"}
+          {isEn ? "Download Resume (PDF) ↓" : "Descargar CV (PDF) ↓"}
         </a>
       </div>
     </section>
